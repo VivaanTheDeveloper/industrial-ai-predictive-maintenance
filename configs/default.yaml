@@ -1,0 +1,40 @@
+# Single source of truth for pipeline settings. Loaded and validated by src/pdm/config.py.
+# Model settings are added in the milestones that introduce each model.
+
+seed: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  results: results
+  models: models
+
+signal:
+  fs_hz: 12000                  # every recording is brought to this rate before windowing
+  sensor: DE                    # drive-end accelerometer
+
+segmentation:
+  window_samples: 2048          # about 0.17 s, or 5 shaft revolutions at 1800 RPM
+  train_overlap: 0.5
+  eval_overlap: 0.0             # must stay 0: overlapping eval windows repeat the same evidence
+
+envelope:
+  band_hz: [1000, 5000]         # band-pass applied before the Hilbert transform
+  tolerance: 0.02               # +/- 2% search band around each defect frequency, to absorb slip
+  harmonics: 3
+
+# Multiples of shaft frequency for the SKF 6205-2RS JEM drive-end bearing.
+# Source: CWRU "Bearing Information" page. It lists 4.7135 for the rolling element, which is 2 x BSF.
+bearing:
+  bpfi: 5.4152
+  bpfo: 3.5848
+  bsf: 2.35675
+  ftf: 0.39828
+
+dataset:
+  fault_sizes_in: [0.007, 0.014, 0.021]   # 0.028 excluded: different bearing make, no outer-race files
+
+splits:
+  loads_hp: [0, 1, 2, 3]
+  test_load_hp: 3
