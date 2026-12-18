@@ -1,7 +1,8 @@
 # Industrial AI: Predictive Maintenance
 
-Bearing fault diagnosis from vibration signals, built on the CWRU bearing dataset. It extends my
-MATLAB DSP project, *Vibration Signal Analysis for Fault Detection in Rotating Machinery*.
+Bearing fault diagnosis from vibration signals, built on the CWRU bearing dataset. It extends a
+MATLAB course project I did in a team of four, *Vibration Signal Analysis for Fault Detection in
+Rotating Machinery*.
 
 **Status:** data is downloaded and verified ([details](data/README.md)). There are no models or results yet; see [PROGRESS.md](PROGRESS.md).
 
