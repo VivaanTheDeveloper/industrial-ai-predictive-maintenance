@@ -26,6 +26,7 @@ class _Section(BaseModel):
 class PathsConfig(_Section):
     """Project folders, relative to the repository root."""
 
+    manifest: Path
     raw: Path
     interim: Path
     processed: Path

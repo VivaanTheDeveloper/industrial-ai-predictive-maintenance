@@ -1,9 +1,9 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
-# Pipeline targets (data, features, train, evaluate) are added in the milestone that builds them.
-.PHONY: help setup lint format test
+# Pipeline targets (features, train, evaluate) are added in the milestone that builds them.
+.PHONY: help setup lint format test data manifest
 
 help:
-	@echo Targets: setup, lint, format, test
+	@echo Targets: setup, lint, format, test, data, manifest
 
 setup:
 	uv sync --locked --all-extras
@@ -18,3 +18,11 @@ format:
 
 test:
 	uv run --locked --all-extras pytest --cov=pdm --cov-report=term-missing
+
+# Download the recordings and check them against data/manifest.csv.
+data:
+	uv run --locked --all-extras python -m pdm.data fetch
+
+# Recreate data/manifest.csv from the official CWRU tables. Rarely needed.
+manifest:
+	uv run --locked --all-extras python -m pdm.data build

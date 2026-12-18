@@ -4,6 +4,7 @@
 seed: 42
 
 paths:
+  manifest: data/manifest.csv
   raw: data/raw
   interim: data/interim
   processed: data/processed
