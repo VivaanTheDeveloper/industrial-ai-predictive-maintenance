@@ -5,7 +5,7 @@ message instead of silently changing an experiment.
 """
 
 from pathlib import Path
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -131,6 +131,8 @@ class Config(_Section):
     bearing: BearingConfig
     dataset: DatasetConfig
     splits: SplitsConfig
+    # Passed straight to each library, which checks its own settings.
+    models: dict[str, dict[str, Any]]
 
     @model_validator(mode="after")
     def _features_stay_below_lowpass(self) -> Self:

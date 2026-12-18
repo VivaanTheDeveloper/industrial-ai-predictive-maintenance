@@ -46,3 +46,18 @@ dataset:
 splits:
   loads_hp: [0, 1, 2, 3]
   test_load_hp: 3
+
+# Untuned starting points. Tuning happens in M7, on the training loads only.
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 5000
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 2
+  xgboost:
+    n_estimators: 300
+    max_depth: 4
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8

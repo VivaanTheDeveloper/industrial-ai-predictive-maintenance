@@ -1,9 +1,9 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
 # Pipeline targets (train, evaluate) are added in the milestone that builds them.
-.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts
+.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv
 
 setup:
 	uv sync --locked --all-extras
@@ -42,3 +42,7 @@ features:
 # Check that sampling rate, offsets and other recording details cannot give away the label.
 shortcuts:
 	uv run --locked --all-extras python -m pdm.shortcuts
+
+# Cross-validate the feature-table models on the training loads. Writes results/cv/.
+cv:
+	uv run --locked --all-extras python -m pdm.models.cross_validate
