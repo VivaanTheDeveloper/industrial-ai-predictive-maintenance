@@ -35,6 +35,9 @@ def test_bearing_ratios_are_physically_consistent():
         ("envelope", "band_hz", [5000, 1000]),
         ("envelope", "band_hz", [1000, 6000]),
         ("splits", "test_load_hp", 7),
+        ("signal", "lowpass_stop_hz", 4000),
+        ("features", "band_edges_hz", [0, 2000, 1000]),
+        ("features", "band_edges_hz", [0, 6000]),
     ],
 )
 def test_invalid_values_are_rejected(raw, section, key, value):

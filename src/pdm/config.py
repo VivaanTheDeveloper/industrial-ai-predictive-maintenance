@@ -39,6 +39,14 @@ class SignalConfig(_Section):
 
     fs_hz: Annotated[int, Field(gt=0)]
     sensor: Literal["DE", "FE", "BA"]
+    lowpass_pass_hz: PositiveFloat
+    lowpass_stop_hz: PositiveFloat
+
+    @model_validator(mode="after")
+    def _lowpass_edges_are_ordered(self) -> Self:
+        if not self.lowpass_pass_hz < self.lowpass_stop_hz < self.fs_hz / 2:
+            raise ValueError("need lowpass_pass_hz < lowpass_stop_hz < fs_hz / 2")
+        return self
 
 
 class SegmentationConfig(_Section):
@@ -62,6 +70,19 @@ class EnvelopeConfig(_Section):
         low, high = self.band_hz
         if low >= high:
             raise ValueError(f"envelope band must be [low, high], got [{low}, {high}]")
+        return self
+
+
+class FeaturesConfig(_Section):
+    """Feature-extraction settings."""
+
+    band_edges_hz: tuple[Annotated[float, Field(ge=0)], ...]
+
+    @model_validator(mode="after")
+    def _edges_ascend(self) -> Self:
+        edges = self.band_edges_hz
+        if len(edges) < 2 or any(a >= b for a, b in zip(edges, edges[1:], strict=False)):
+            raise ValueError(f"band_edges_hz must be ascending, got {edges}")
         return self
 
 
@@ -106,9 +127,16 @@ class Config(_Section):
     signal: SignalConfig
     segmentation: SegmentationConfig
     envelope: EnvelopeConfig
+    features: FeaturesConfig
     bearing: BearingConfig
     dataset: DatasetConfig
     splits: SplitsConfig
+
+    @model_validator(mode="after")
+    def _features_stay_below_lowpass(self) -> Self:
+        if self.features.band_edges_hz[-1] > self.signal.lowpass_pass_hz:
+            raise ValueError("feature bands must not extend past lowpass_pass_hz")
+        return self
 
     @model_validator(mode="after")
     def _band_below_nyquist(self) -> Self:

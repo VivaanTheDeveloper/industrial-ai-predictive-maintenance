@@ -14,6 +14,10 @@ paths:
 signal:
   fs_hz: 12000                  # every recording is brought to this rate before windowing
   sensor: DE                    # drive-end accelerometer
+  # Applied to every recording: Normal and fault files differ above about 5.4 kHz because of how
+  # they were recorded, and a model must not be able to see that.
+  lowpass_pass_hz: 5000
+  lowpass_stop_hz: 5400
 
 segmentation:
   window_samples: 2048          # about 0.17 s, or 5 shaft revolutions at 1800 RPM
@@ -22,8 +26,11 @@ segmentation:
 
 envelope:
   band_hz: [1000, 5000]         # band-pass applied before the Hilbert transform
-  tolerance: 0.02               # +/- 2% search band around each defect frequency, to absorb slip
+  tolerance: 0.005              # +/- 0.5% search band: wide enough for the slip measured in the EDA
   harmonics: 3
+
+features:
+  band_edges_hz: [0, 500, 1000, 2000, 3000, 4000, 5000]
 
 # Multiples of shaft frequency for the SKF 6205-2RS JEM drive-end bearing.
 # Source: CWRU "Bearing Information" page. It lists 4.7135 for the rolling element, which is 2 x BSF.

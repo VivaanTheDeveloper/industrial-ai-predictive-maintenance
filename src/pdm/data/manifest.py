@@ -6,11 +6,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from pdm.config import SignalConfig
 from pdm.data.cwru_tables import TableEntry
 from pdm.data.download import download_file, sha256_of
 from pdm.data.load import load_mat
 from pdm.data.rate_check import compute_spectrum, detect_rate, estimate_rpm
 from pdm.data.resample import resample_to
+from pdm.dsp.conditioning import condition
 
 logger = logging.getLogger(__name__)
 
@@ -120,7 +122,14 @@ def verify_recordings(manifest: pd.DataFrame, raw_dir: Path, sensor: str) -> lis
 
 
 def load_signal(row: pd.Series, raw_dir: Path, sensor: str, fs_out: int) -> np.ndarray:
-    """Load a manifest recording at the common sampling rate. Use this everywhere downstream."""
+    """Load a manifest recording at the common rate, otherwise unprocessed. For inspection only."""
     file_id = int(row["file_id"])
     recording = load_mat(raw_path(raw_dir, file_id), file_id, sensor)
     return resample_to(recording.signal, int(row["fs"]), fs_out)
+
+
+def load_conditioned(row: pd.Series, raw_dir: Path, settings: SignalConfig) -> np.ndarray:
+    """Load a manifest recording ready for features or models. Use this for all modelling."""
+    file_id = int(row["file_id"])
+    recording = load_mat(raw_path(raw_dir, file_id), file_id, settings.sensor)
+    return condition(recording.signal, int(row["fs"]), settings)
