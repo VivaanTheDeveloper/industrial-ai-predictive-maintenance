@@ -1,9 +1,8 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
-# Pipeline targets (train, evaluate) are added in the milestone that builds them.
-.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn
+.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate
 
 setup:
 	uv sync --locked --all-extras
@@ -50,3 +49,19 @@ cv:
 # Cross-validate the CNN on the same splits, with three seeds. Run `make cv` first. Slow.
 cv-cnn:
 	uv run --locked --all-extras python -m pdm.models.cross_validate_cnn
+
+# Tune every model on the training loads. Takes hours, but continues where it stopped.
+tune:
+	uv run --locked --all-extras python -m pdm.models.tune
+
+# Choose the final model from the tuning results and write configs/final_models.json.
+freeze:
+	uv run --locked --all-extras python -m pdm.models.freeze
+
+# Run the final test code with 2 HP as a stand-in, so 3 HP stays unused.
+rehearse:
+	uv run --locked --all-extras python -m pdm.models.final_test --rehearse
+
+# The one-time test on 3 HP. Refuses to run twice.
+evaluate:
+	uv run --locked --all-extras python -m pdm.models.final_test --use-test-set
