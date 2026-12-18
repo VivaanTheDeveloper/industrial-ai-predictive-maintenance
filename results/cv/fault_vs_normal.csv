@@ -1,0 +1,6 @@
+model,macro_f1_mean,macro_f1_std,macro_f1_worst_fold,false_alarm_rate,missed_fault_rate,recall_fault,recall_normal,recording_accuracy,recordings,windows
+B0 RMS + kurtosis rule,0.9907,0.0076,0.9815,0.0272,0.0,1.0,0.9728,1.0,42,2448
+B1 Most frequent class,0.4846,0.0044,0.4815,1.0,0.0,1.0,0.0,0.9286,42,2448
+B1 Logistic regression,1.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,42,2448
+M1 Random forest,1.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,42,2448
+M2 XGBoost,0.9862,0.0195,0.9587,0.0,0.0022,0.9978,1.0,1.0,42,2448

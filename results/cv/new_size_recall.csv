@@ -1,0 +1,5 @@
+model,ball 0.007 in,ball 0.014 in,ball 0.021 in,inner_race 0.007 in,inner_race 0.014 in,inner_race 0.021 in,outer_race 0.007 in,outer_race 0.014 in,outer_race 0.021 in
+B1 Most frequent class,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0
+B1 Logistic regression,0.7966,0.9492,0.8305,0.9944,0.0113,0.5367,0.6987,0.0,0.3578
+M1 Random forest,1.0,0.9887,0.4746,0.3503,0.0113,1.0,0.8079,0.0,0.2825
+M2 XGBoost,0.5763,0.8305,0.0791,0.1073,0.0452,0.5876,0.629,0.0,0.1751
