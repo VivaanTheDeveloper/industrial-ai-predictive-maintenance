@@ -1,0 +1,31 @@
+{
+  "loads_hp": [
+    0,
+    1,
+    2
+  ],
+  "checks": {
+    "metadata_macro_f1": {
+      "value": 0.144,
+      "limit": 0.4,
+      "passed": true
+    },
+    "max_power_share_above_lowpass": {
+      "value": 9.4e-12,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "max_offset_g": {
+      "value": 6.8e-07,
+      "limit": 0.0001,
+      "passed": true
+    }
+  },
+  "before_conditioning": {
+    "original_file_metadata_macro_f1": 0.358,
+    "normal_power_share_above_lowpass_min": 0.003,
+    "fault_power_share_above_lowpass_max": 0.0018,
+    "normal_offset_g_min": 0.0123,
+    "fault_offset_g_median": 0.0046
+  }
+}

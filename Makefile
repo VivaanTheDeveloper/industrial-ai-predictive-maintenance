@@ -1,9 +1,9 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
-# Pipeline targets (features, train, evaluate) are added in the milestone that builds them.
-.PHONY: help setup lint format test data manifest dsp-figure eda
+# Pipeline targets (train, evaluate) are added in the milestone that builds them.
+.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts
 
 setup:
 	uv sync --locked --all-extras
@@ -34,3 +34,11 @@ dsp-figure:
 # Re-run the exploration notebook in place. Needs the data from `make data`.
 eda:
 	uv run --locked --all-extras jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
+
+# Build data/processed/features.csv from the recordings.
+features:
+	uv run --locked --all-extras python -m pdm.features.build
+
+# Check that sampling rate, offsets and other recording details cannot give away the label.
+shortcuts:
+	uv run --locked --all-extras python -m pdm.shortcuts
