@@ -1,0 +1,38 @@
+{
+  "healthy": {
+    "rms": 0.15,
+    "kurtosis": 1.82,
+    "amplitude_at_30_hz": 0.2,
+    "envelope_median_db": -68.8,
+    "envelope_db_at_bpfo_harmonics": [
+      -65.4,
+      -67.9,
+      -65.3,
+      -67.5
+    ]
+  },
+  "unbalance": {
+    "rms": 0.427,
+    "kurtosis": 1.54,
+    "amplitude_at_30_hz": 0.6,
+    "envelope_median_db": -68.8,
+    "envelope_db_at_bpfo_harmonics": [
+      -65.4,
+      -67.9,
+      -65.3,
+      -67.5
+    ]
+  },
+  "bearing_fault": {
+    "rms": 0.102,
+    "kurtosis": 4.92,
+    "amplitude_at_30_hz": 0.1,
+    "envelope_median_db": -71.4,
+    "envelope_db_at_bpfo_harmonics": [
+      -25.6,
+      -27.6,
+      -30.0,
+      -32.3
+    ]
+  }
+}

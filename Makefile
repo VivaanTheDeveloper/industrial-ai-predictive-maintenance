@@ -1,9 +1,9 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
 # Pipeline targets (features, train, evaluate) are added in the milestone that builds them.
-.PHONY: help setup lint format test data manifest
+.PHONY: help setup lint format test data manifest dsp-figure
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure
 
 setup:
 	uv sync --locked --all-extras
@@ -26,3 +26,7 @@ data:
 # Recreate data/manifest.csv from the official CWRU tables. Rarely needed.
 manifest:
 	uv run --locked --all-extras python -m pdm.data build
+
+# Reproduce the original MATLAB figures and numbers in results/.
+dsp-figure:
+	uv run --locked --all-extras python -m pdm.dsp_figure
