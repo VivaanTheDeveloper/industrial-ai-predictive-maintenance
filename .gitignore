@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Data is downloaded by script, never committed (Rule 4).
+# The leading slash matters: without it, "data/" would also hide src/pdm/data/.
+/data/raw/
+/data/interim/
+/data/processed/
+
+# Local settings
+.env
