@@ -1,0 +1,81 @@
+{
+  "loads_hp": [
+    0,
+    1,
+    2
+  ],
+  "recordings": 42,
+  "window_medians": {
+    "ball": {
+      "rms": 0.135,
+      "kurtosis": 3.388
+    },
+    "inner_race": {
+      "rms": 0.294,
+      "kurtosis": 7.543
+    },
+    "normal": {
+      "rms": 0.061,
+      "kurtosis": 2.945
+    },
+    "outer_race": {
+      "rms": 0.358,
+      "kurtosis": 7.554
+    }
+  },
+  "normal_rms_max": 0.075,
+  "fault_rms_min": 0.078,
+  "fault_windows_below_normal_rms_max": 0,
+  "fault_windows": 2301,
+  "strongest_defect_frequency_correct": {
+    "ball": "3/9",
+    "inner_race": "9/9",
+    "outer_race": "18/21"
+  },
+  "strongest_defect_frequency_missed": [
+    "B007",
+    "B021",
+    "OR014@6"
+  ],
+  "peak_offset_from_theory_percent": {
+    "bpfi": [
+      -0.3,
+      -0.04
+    ],
+    "bpfo": [
+      0.17,
+      0.4
+    ]
+  },
+  "bpfi_h2_above_bpfo_h3_percent": 0.71,
+  "top_band_db": {
+    "normal_min": -78.9,
+    "fault_max": -100.4
+  },
+  "window_length": [
+    {
+      "window_samples": 2048,
+      "normal_windows": 147,
+      "normal_bpfo_strength": 3.24,
+      "inner_race_correct": 1.0,
+      "outer_race_correct": 0.9,
+      "ball_correct": 0.26
+    },
+    {
+      "window_samples": 4096,
+      "normal_windows": 72,
+      "normal_bpfo_strength": 1.55,
+      "inner_race_correct": 1.0,
+      "outer_race_correct": 0.9,
+      "ball_correct": 0.26
+    },
+    {
+      "window_samples": 8192,
+      "normal_windows": 35,
+      "normal_bpfo_strength": 1.7,
+      "inner_race_correct": 1.0,
+      "outer_race_correct": 0.88,
+      "ball_correct": 0.26
+    }
+  ]
+}

@@ -58,6 +58,7 @@ convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D", "ANN"]
+"notebooks/*" = ["D", "ANN"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,6 +68,7 @@ addopts = "--strict-markers --strict-config"
 dev = [
     "httpx==0.29.0",
     "ipykernel==7.4.0",
+    "nbconvert==7.18.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "ruff==0.17.8",

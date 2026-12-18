@@ -1,9 +1,9 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
 # Pipeline targets (features, train, evaluate) are added in the milestone that builds them.
-.PHONY: help setup lint format test data manifest dsp-figure
+.PHONY: help setup lint format test data manifest dsp-figure eda
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda
 
 setup:
 	uv sync --locked --all-extras
@@ -30,3 +30,7 @@ manifest:
 # Reproduce the original MATLAB figures and numbers in results/.
 dsp-figure:
 	uv run --locked --all-extras python -m pdm.dsp_figure
+
+# Re-run the exploration notebook in place. Needs the data from `make data`.
+eda:
+	uv run --locked --all-extras jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
