@@ -1,6 +1,6 @@
 features,count,new_load_macro_f1,new_size_macro_f1
-all,32,0.9961,0.592
-time only,9,0.9757,0.4789
-frequency only,12,0.9807,0.3362
-envelope only,11,0.7164,0.435
-all except envelope,21,0.9917,0.3755
+all,32,0.99605008,0.59198999
+time only,9,0.97571766,0.47888248
+frequency only,12,0.98069206,0.33624471
+envelope only,11,0.71644946,0.43503154
+all except envelope,21,0.99172075,0.37551889

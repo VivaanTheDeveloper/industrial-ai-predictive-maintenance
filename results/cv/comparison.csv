@@ -1,0 +1,6 @@
+model,new_load_macro_f1,new_size_macro_f1,new_load_10class_macro_f1
+B1 Most frequent class,0.168,0.1479,0.0185
+B1 Logistic regression,0.9975,0.6275,0.9839
+M1 Random forest,0.996,0.5874,0.9938
+M2 XGBoost,0.9859,0.4535,0.9681
+M3 1D CNN,0.9994,0.567,0.9797
