@@ -20,7 +20,7 @@ file_id,name,label,fault_size_in,or_position,load_hp,rpm,rpm_source,rpm_estimate
 146,OR007@3_2,outer_race,0.007,3,2,1751,file,1749.4,12000,121556,2917752,1be984f637243ce8e0bf801a6a82b0b024abd6d0f71aa9d759330ccc898d7b7b,https://engineering.case.edu/sites/default/files/146.mat,
 147,OR007@3_3,outer_race,0.007,3,3,1725,file,1724.2,12000,122281,2935152,cb8a4440866359a664200b5cf774c567accdbf12a56a4854d137a4638cfe43fb,https://engineering.case.edu/sites/default/files/147.mat,
 156,OR007@12_0,outer_race,0.007,12,0,1797,file,1797.0,12000,122281,2935152,d6ebef8850c114f136018381f6d3fa1c700073a784fffac72c0c8a3e21a227e3,https://engineering.case.edu/sites/default/files/156.mat,
-158,OR007@12_1,outer_race,0.007,12,1,1773,file,1797.4,12000,121991,2928192,9ca1d5954e2ab970d3e8e87d069a1a468151f177071b4b7dc6f9ca1acfd0dfcd,https://engineering.case.edu/sites/default/files/158.mat,"signal implies 1797 RPM, not 1773"
+158,OR007@12_1,outer_race,0.007,12,1,1797,signal,1797.4,12000,121991,2928192,9ca1d5954e2ab970d3e8e87d069a1a468151f177071b4b7dc6f9ca1acfd0dfcd,https://engineering.case.edu/sites/default/files/158.mat,listed as 1773 RPM but signal implies 1797
 159,OR007@12_2,outer_race,0.007,12,2,1750,file,1749.1,12000,122281,2935152,a0544e211cda781e06c70a29fbbc34ff871625dd9929917cfb5367b8bc59d236,https://engineering.case.edu/sites/default/files/159.mat,
 160,OR007@12_3,outer_race,0.007,12,3,1724,file,1722.6,12000,122136,2931672,e3385b0ba00274a35405205622b9513cbd0b2a3e62116d50adf477a1def0e8d2,https://engineering.case.edu/sites/default/files/160.mat,
 169,IR014_0,inner_race,0.014,,0,1796,file,1795.4,12000,121846,2924712,f5448673725c4ea2735fe7d3fe4b16ad82b217eac6b62c4bf351c4549b0a5229,https://engineering.case.edu/sites/default/files/169.mat,

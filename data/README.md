@@ -51,7 +51,9 @@ file ID. No other recordings were found to share a segment.
 
 **4. `158.mat` (OR007@12, 1 HP) appears to have the wrong speed.** It records 1773 RPM, but its
 shaft harmonics imply 1797, which is the 0 HP speed, and its outer-race defect frequency agrees. All
-other recorded speeds are within 2 RPM of the signal.
+other recorded speeds are within 2 RPM of the signal. The manifest uses 1797, so defect frequencies
+are computed correctly, and keeps CWRU's 1 HP label. It is a training file, so the 3 HP test set is
+not affected.
 
 **5. Normal at 0 HP is short:** about 5 seconds. Every other recording is about 10 seconds.
 
@@ -65,7 +67,7 @@ other recorded speeds are within 2 RPM of the signal.
 | `file_id`, `name` | CWRU file number and name |
 | `label`, `fault_size_in`, `or_position` | Class, fault diameter in inches, outer-race clock position |
 | `load_hp` | Motor load from the official table |
-| `rpm`, `rpm_source` | Speed used, and whether it came from the `file` or the `nominal` table value |
+| `rpm`, `rpm_source` | Speed used, and where it came from: the `file`, the `nominal` table value, or the `signal` itself |
 | `rpm_estimated` | Speed worked out from the signal's shaft harmonics |
 | `fs`, `n_samples` | Original sampling rate and length, before resampling |
 | `size_bytes`, `sha256`, `source_url` | For download and verification |

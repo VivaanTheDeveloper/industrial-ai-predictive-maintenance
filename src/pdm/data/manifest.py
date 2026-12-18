@@ -49,11 +49,14 @@ def describe(entry: TableEntry, raw_dir: Path, sensor: str) -> dict:
     fs, _ = detect_rate(spectrum, rpm)
     estimated = estimate_rpm(spectrum, rpm, fs)
 
-    notes = []
+    source, note = "file", ""
     if recording.rpm is None:
-        notes.append("no RPM in file; nominal speed used")
+        source, note = "nominal", "no RPM in file; nominal speed used"
     if abs(estimated - rpm) > RPM_TOLERANCE:
-        notes.append(f"signal implies {estimated:.0f} RPM, not {rpm:.0f}")
+        # Defect frequencies scale with speed, so a wrong RPM would point features at the wrong
+        # part of the spectrum. Trust the signal over the hand-recorded value.
+        source, note = "signal", f"listed as {rpm:.0f} RPM but signal implies {estimated:.0f}"
+        rpm = estimated
     return {
         "file_id": entry.file_id,
         "name": entry.name,
@@ -61,15 +64,15 @@ def describe(entry: TableEntry, raw_dir: Path, sensor: str) -> dict:
         "fault_size_in": entry.fault_size_in,
         "or_position": entry.or_position,
         "load_hp": entry.load_hp,
-        "rpm": int(rpm),
-        "rpm_source": "nominal" if recording.rpm is None else "file",
+        "rpm": round(rpm),
+        "rpm_source": source,
         "rpm_estimated": round(estimated, 1),
         "fs": fs,
         "n_samples": recording.signal.size,
         "size_bytes": path.stat().st_size,
         "sha256": sha256_of(path),
         "source_url": entry.source_url,
-        "notes": "; ".join(notes),
+        "notes": note,
     }
 
 

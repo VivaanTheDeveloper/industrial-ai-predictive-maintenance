@@ -5,9 +5,9 @@ from scipy.io import savemat
 
 from pdm.config import PROJECT_ROOT, load_config
 from pdm.data import download
-from pdm.data.cwru_tables import parse_table
+from pdm.data.cwru_tables import TableEntry, parse_table
 from pdm.data.load import load_mat
-from pdm.data.manifest import read_manifest, verify_recordings
+from pdm.data.manifest import describe, read_manifest, verify_recordings
 from pdm.data.rate_check import compute_spectrum, detect_rate, estimate_rpm
 from pdm.data.resample import resample_to
 
@@ -111,6 +111,22 @@ def test_verify_reports_wrong_rate_length_and_missing_file(tmp_path):
     assert "106.mat: missing" in problems
 
 
+@pytest.mark.parametrize(
+    ("recorded", "rpm", "source"),
+    [(1750, 1750, "file"), (None, 1752, "nominal"), (1770, 1750, "signal")],
+)
+def test_describe_uses_signal_speed_only_when_the_listed_one_is_wrong(
+    tmp_path, recorded, rpm, source
+):
+    contents = {"X105_DE_time": shaft_signal(12_000, rpm=1750)}
+    savemat(tmp_path / "105.mat", contents | ({"X105RPM": recorded} if recorded else {}))
+    entry = TableEntry(105, "IR007_2", "inner_race", 0.007, None, 2, 1752, "https://x/105.mat")
+    row = describe(entry, tmp_path, "DE")
+    assert row["rpm"] == pytest.approx(rpm, abs=1)
+    assert row["rpm_source"] == source
+    assert row["fs"] == 12_000
+
+
 def test_committed_manifest_is_complete():
     manifest = read_manifest(PROJECT_ROOT / load_config().paths.manifest)
     per_load = manifest.groupby(["load_hp", "label"]).size().unstack()
@@ -118,5 +134,7 @@ def test_committed_manifest_is_complete():
     assert (per_load[["normal", "inner_race", "ball", "outer_race"]] == [1, 3, 3, 7]).all().all()
     assert manifest["file_id"].is_unique
     assert manifest["sha256"].is_unique
+    corrected = manifest[manifest["rpm_source"] == "signal"]
+    assert corrected[["file_id", "rpm"]].to_numpy().tolist() == [[158, 1797]]
     # Normal is 48 kHz and everything else 12 kHz; see data/README.md.
     assert ((manifest["fs"] == 48_000) == (manifest["label"] == "normal")).all()
