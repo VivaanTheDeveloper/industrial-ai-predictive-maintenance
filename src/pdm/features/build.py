@@ -107,6 +107,23 @@ def build_table(manifest: pd.DataFrame, raw_dir: Path, config: Config) -> pd.Dat
     return table
 
 
+def load_windows(
+    table: pd.DataFrame, manifest: pd.DataFrame, raw_dir: Path, config: Config
+) -> np.ndarray:
+    """Load the raw window behind each row of the feature table, in the same order.
+
+    The CNN uses these, so it sees exactly the windows the feature-table models see.
+    """
+    size = config.segmentation.window_samples
+    rows = manifest.set_index("file_id", drop=False)
+    windows = np.empty((len(table), size), dtype=np.float32)
+    for recording_id, positions in table.groupby("recording_id").indices.items():
+        signal = load_conditioned(rows.loc[recording_id], raw_dir, config.signal)
+        starts = table["start_idx"].to_numpy()[positions]
+        windows[positions] = extract_windows(signal, starts, size)
+    return windows
+
+
 def read_table(path: Path) -> pd.DataFrame:
     """Read a saved feature table."""
     table = pd.read_csv(path, dtype={"or_position": "Int64"})

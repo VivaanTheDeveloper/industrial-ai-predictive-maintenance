@@ -61,3 +61,10 @@ models:
     learning_rate: 0.1
     subsample: 0.8
     colsample_bytree: 0.8
+  cnn:
+    max_epochs: 40
+    patience: 8                 # stop when the inner check has not improved for this many epochs
+    batch_size: 64
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    dropout: 0.3

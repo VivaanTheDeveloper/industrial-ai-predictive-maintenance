@@ -167,7 +167,7 @@ def main() -> None:
         "feature_groups": compare_feature_groups(table, loads, sizes, config),
     }.items():
         print(f"\n== {name}")
-        print(save_table(pd.DataFrame(rows), results / name))
+        print(save_table(pd.DataFrame(rows), results / name, decimals=8))
 
 
 if __name__ == "__main__":
