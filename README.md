@@ -58,20 +58,20 @@ which gives each of the four classes equal weight.
 
 ```mermaid
 flowchart TB
-    subgraph offline [Training]
-        raw[CWRU recordings] --> check[Verify file, sampling rate and RPM]
-        check --> split[Split by whole recording]
-        split --> train[Tune and train]
-        train --> test[One-time test on 3 HP]
-        test --> results[(results/)]
-        train --> model[(Saved model)]
+    subgraph offline ["Training"]
+        raw["CWRU recordings"] --> check["Verify file, sampling rate and RPM"]
+        check --> split["Split by whole recording"]
+        split --> train["Tune and train"]
+        train --> test["One-time test on 3 HP"]
+        test --> results[("results/")]
+        train --> model[("Saved model")]
     end
-    subgraph online [Serving]
-        signal[Vibration signal and RPM] --> dash[Streamlit dashboard]
-        dash -->|HTTP| api[FastAPI service]
-        api --> dsp[Condition signal, compute features]
-        dsp --> predict[Class probabilities]
-        predict --> alert[Alert: Normal, Watch or Alarm]
+    subgraph online ["Serving"]
+        signal["Vibration signal and RPM"] --> dash["Streamlit dashboard"]
+        dash -->|HTTP| api["FastAPI service"]
+        api --> dsp["Condition signal, compute features"]
+        dsp --> predict["Class probabilities"]
+        predict --> alert["Alert: Normal, Watch or Alarm"]
         alert -->|diagnosis and evidence| dash
     end
     model --> predict
@@ -141,7 +141,7 @@ make train
 ```
 
 `make train` retrains all four models with the frozen settings and fails if any of them does not repeat
-its recorded test predictions exactly. The earlier steps (`make cv`, `make cv-cnn`, `make tune`) are
+its recorded test predictions exactly. It also updates the commit ID in the saved model's `metadata.json`. The earlier steps (`make cv`, `make cv-cnn`, `make tune`) are
 listed in the [Makefile](Makefile); tuning takes hours.
 
 ## API
