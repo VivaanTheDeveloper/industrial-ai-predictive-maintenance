@@ -76,6 +76,23 @@ each recording's own speed.
   band, so the search uses one bin either side. Normal recordings have a peak at 4x shaft speed that
   partly spills into `bpfo_h1`.
 
+## What each final model uses
+
+Tuning compared three feature sets and two window lengths (`src/pdm/features/sets.py`). The choices
+are in `configs/final_models.json`.
+
+| Model | Window | Features |
+|---|---|---|
+| Logistic regression (served) | 4096 samples | 32: the list above without the six loudness features, plus six comparisons |
+| Random forest | 2048 samples | 38: the list above plus six comparisons |
+| XGBoost | 4096 samples | 38: the list above plus six comparisons |
+| 1D CNN | 2048 samples | The conditioned waveform, scaled to unit level |
+
+- **Loudness features:** `rms`, `peak`, `peak_to_peak` and `shaft_1x` to `shaft_3x`.
+- **Comparisons:** `rel_<a>_<b>` is the log ratio between two defects' strengths over three
+  harmonics, and `rel_<a>_<b>_h1` is the same for the first harmonic only. The pairs are BPFI
+  against BPFO, BPFI against ball, and BPFO against ball.
+
 ## Labels
 
 - `label`: normal, inner_race, ball or outer_race, with all outer-race positions merged.
