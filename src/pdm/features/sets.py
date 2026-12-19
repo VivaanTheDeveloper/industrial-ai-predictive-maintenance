@@ -37,7 +37,7 @@ def feature_set(table: pd.DataFrame, name: str) -> list[str]:
 
     Args:
         table: Output of ``add_relative_features``.
-        name: ``base`` (the M4 features), ``relative`` (base plus comparisons) or ``level_free``
+        name: ``base`` (the first set), ``relative`` (base plus comparisons) or ``level_free``
             (relative without anything that depends on overall loudness).
 
     Raises:

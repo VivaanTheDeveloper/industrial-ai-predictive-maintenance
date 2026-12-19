@@ -65,7 +65,7 @@ alerts:
     ball: Plan a bearing replacement. Check the lubricant for metal particles.
     outer_race: Plan a bearing replacement. Check the housing fit, alignment and load.
 
-# Untuned starting points. Tuning happens in M7, on the training loads only.
+# Untuned starting points. Tuning happens later, on the training loads only.
 models:
   logistic_regression:
     C: 1.0

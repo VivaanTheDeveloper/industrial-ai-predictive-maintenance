@@ -224,7 +224,7 @@ make test
 ```
 
 Tests use synthetic signals, so they need no download. They fail if coverage of `src/pdm` drops below
-80%. Decisions and their reasons are in [PROGRESS.md](PROGRESS.md).
+80%. Decisions and their reasons are in [docs/decisions.md](docs/decisions.md).
 
 | Folder | Contents |
 |---|---|

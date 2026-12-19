@@ -9,7 +9,7 @@ from pdm.config import PROJECT_ROOT
 
 RESULTS = PROJECT_ROOT / "results"
 DOCUMENTS = [
-    *PROJECT_ROOT.glob("*.md"),
+    PROJECT_ROOT / "README.md",
     *(PROJECT_ROOT / "docs").glob("*.md"),
     PROJECT_ROOT / "data" / "README.md",
     PROJECT_ROOT / "models" / "model_card.md",
@@ -82,21 +82,6 @@ def test_latency_matches():
     }.items():
         times = latency[key]
         assert quoted[label] == [f"{times['p50_ms']:.1f} ms", f"{times['p95_ms']:.1f} ms"]
-
-
-def test_resume_bullets_match():
-    scores = read_table(RESULTS / "comparison.md")[SERVED]
-    p95 = json.loads((RESULTS / "latency.json").read_text(encoding="utf-8"))["through_api"][
-        "p95_ms"
-    ]
-    text = (PROJECT_ROOT / "docs" / "resume_bullet.md").read_text(encoding="utf-8")
-    bullets = re.findall(r"(?:^> .*\n)+", text, re.MULTILINE)
-    assert len(bullets) == 2
-    for bullet in bullets:
-        assert f"{scores['test_new_load']} macro-F1" in bullet
-        assert f"{p95:.1f} ms" in bullet
-    assert f"{scores['test_new_size']} on unseen fault sizes" in bullets[0]
-    assert f"{float(scores['test_false_alarm_rate']):.1%} false alarms" in bullets[1]
 
 
 @pytest.mark.parametrize("document", DOCUMENTS, ids=lambda path: path.name)

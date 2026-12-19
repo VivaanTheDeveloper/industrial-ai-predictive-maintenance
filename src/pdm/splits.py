@@ -56,7 +56,7 @@ def make_split(table: pd.DataFrame, name: str, train: pd.Series, evaluation: pd.
 def cross_load_split(table: pd.DataFrame, config: SplitsConfig) -> Split:
     """The final test: train on the training loads, evaluate on the held-out load.
 
-    Use once per finished model, in M7.
+    Use once per finished model.
     """
     held_out = table["load_hp"] == config.test_load_hp
     in_training = table["load_hp"].isin(config.train_loads_hp)

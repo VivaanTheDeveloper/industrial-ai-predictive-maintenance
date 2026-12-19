@@ -242,6 +242,6 @@ class Diagnoser:
 
 
 def default_model_dir() -> Path:
-    """Folder of the model chosen in M7."""
+    """Folder of the chosen final model."""
     frozen = json.loads((PROJECT_ROOT / "configs" / "final_models.json").read_text("utf-8"))
     return PROJECT_ROOT / load_config().paths.models / frozen["final_model"]

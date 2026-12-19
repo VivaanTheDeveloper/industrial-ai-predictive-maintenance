@@ -85,7 +85,7 @@ def runs(
 
 
 def config_model() -> str:
-    """The model chosen in M7."""
+    """The chosen final model."""
     return json.loads(FINAL_MODELS.read_text(encoding="utf-8"))["final_model"]
 
 

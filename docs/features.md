@@ -107,6 +107,6 @@ both sides.
 | Split | Train | Evaluate | Used for |
 |---|---|---|---|
 | Cross-validation | Two of 0, 1, 2 HP | The third | Tuning and model selection |
-| Final test | 0, 1, 2 HP | 3 HP | Once per model, in M7 |
+| Final test | 0, 1, 2 HP | 3 HP | Once per model |
 | Leave one load out | Three loads | The fourth | Robustness, after the final test |
 | Leave one fault size out | Other sizes at other loads, plus Normal | Unseen size and load, plus Normal | Whether a new fault is recognised |

@@ -8,7 +8,7 @@ __pycache__/
 htmlcov/
 .ipynb_checkpoints/
 
-# Data is downloaded by script, never committed (Rule 4).
+# Data is downloaded by script, never committed.
 # The leading slash matters: without it, "data/" would also hide src/pdm/data/.
 /data/raw/
 /data/interim/

@@ -5,7 +5,7 @@ The selection rule was fixed before any tuning score was seen:
 1. Score each setting on new loads and on new fault sizes, using loads 0, 1 and 2 HP only.
 2. Drop settings whose new-load score is more than ``MAX_NEW_LOAD_LOSS`` below the model's best.
 3. Of the rest, take the highest new-size score. On a tie, take the earliest: trials are ordered
-   from the M5/M6 starting point, so a tie keeps the simpler setup.
+   from the untuned starting point, so a tie keeps the simpler setup.
 
 Finished trials are kept in ``data/interim/tuning``, so an interrupted run continues where it
 stopped. Delete that folder after changing features, splits or models.
