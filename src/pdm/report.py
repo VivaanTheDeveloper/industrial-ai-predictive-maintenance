@@ -18,9 +18,11 @@ BLUES = LinearSegmentedColormap.from_list("blues", ["#ffffff", "#84b9f3", "#257d
 
 
 def to_markdown(table: pd.DataFrame) -> str:
-    """Format a table as Markdown, with fractions to three decimals."""
+    """Format a table as Markdown: fractions to three decimals, missing values as a dash."""
 
     def text(value: object) -> str:
+        if pd.isna(value):
+            return "-"
         return f"{value:.3f}" if isinstance(value, float) else str(value)
 
     lines = ["| " + " | ".join(table.columns) + " |", "|" + "---|" * len(table.columns)]

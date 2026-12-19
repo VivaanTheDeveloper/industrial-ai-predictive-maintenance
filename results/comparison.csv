@@ -1,0 +1,7 @@
+model,cv_new_load,test_new_load,gap_new_load,cv_new_size,test_new_size,lolo_mean,lolo_std,test_10class,test_fault_vs_normal,test_false_alarm_rate,test_missed_fault_rate,test_recording_accuracy
+B0 RMS + kurtosis rule,,,,,,,,,1.0,0.0,0.0,
+B1 Most frequent class,0.168,0.1665,0.0015,0.1479,0.1443,0.1677,0.0018,0.0182,0.4815,1.0,0.0,0.5
+B1 Logistic regression,0.9916,0.9818,0.0098,0.7416,0.75,0.9881,0.0054,0.9896,1.0,0.0,0.0,1.0
+M1 Random forest,0.9942,0.9804,0.0138,0.6821,0.7013,0.9944,0.0081,0.9694,1.0,0.0,0.0,1.0
+M2 XGBoost,0.987,0.9717,0.0153,0.6872,0.6926,0.9922,0.0119,0.9788,1.0,0.0,0.0,1.0
+M3 1D CNN,1.0,0.9986,0.0014,0.5893,0.5044,0.9996,0.0006,0.9983,1.0,0.0,0.0,1.0

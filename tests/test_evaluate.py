@@ -2,7 +2,8 @@ import pandas as pd
 import pytest
 
 from pdm.evaluate import alarm_rates, confusion, macro_f1, majority_vote, summarise
-from pdm.report import save_confusion, save_table
+from pdm.models.compare import compare
+from pdm.report import save_confusion, save_table, to_markdown
 
 
 @pytest.fixture
@@ -57,3 +58,23 @@ def test_reports_are_written(predictions, tmp_path):
     assert "| x | 0.123 |" in markdown
     save_confusion(predictions, ["normal", "ball", "inner_race"], tmp_path / "c", "Title")
     assert {p.name for p in tmp_path.iterdir()} == {"t.csv", "t.md", "c.csv", "c.png"}
+
+
+def test_comparison_gap_and_missing_scores(tmp_path):
+    rule, model = "B0 RMS + kurtosis rule", "M1 Random forest"
+    cv = pd.DataFrame({"model": [model], "new_load_macro_f1": [0.9], "new_size_macro_f1": [0.6]})
+    rates = {"false_alarm_rate": 0.0, "missed_fault_rate": 0.0, "recording_accuracy": 1.0}
+    scores = {"macro_f1_mean": 0.8, "macro_f1_std": 0.1} | rates
+    for folder in ("tuning", "cv", "final"):
+        (tmp_path / folder).mkdir()
+    for name in ("tuning/finalists", "cv/comparison"):
+        cv.to_csv(tmp_path / f"{name}.csv", index=False)
+    for name in ("new_load", "new_size", "lolo", "ten_class"):
+        pd.DataFrame([{"model": model} | scores]).to_csv(tmp_path / f"final/{name}.csv")
+    pd.DataFrame([{"model": model} | scores, {"model": rule} | scores]).to_csv(
+        tmp_path / "final/fault_vs_normal.csv"
+    )
+    table = compare(tmp_path).set_index("model")
+    assert table.loc[model, "gap_new_load"] == pytest.approx(0.1)
+    assert pd.isna(table.loc[rule, "test_new_load"])
+    assert "| - |" in to_markdown(table.reset_index())

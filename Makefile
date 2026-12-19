@@ -1,8 +1,8 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
-.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate
+.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate compare train
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate, compare, train
 
 setup:
 	uv sync --locked --all-extras
@@ -65,3 +65,11 @@ rehearse:
 # The one-time test on 3 HP. Refuses to run twice.
 evaluate:
 	uv run --locked --all-extras python -m pdm.models.final_test --use-test-set
+
+# Put all models side by side in results/comparison.md. Only reads existing results.
+compare:
+	uv run --locked --all-extras python -m pdm.models.compare
+
+# Train the frozen models on 0-2 HP and save them in models/. Run after `make evaluate`.
+train:
+	uv run --locked --all-extras python -m pdm.models.train

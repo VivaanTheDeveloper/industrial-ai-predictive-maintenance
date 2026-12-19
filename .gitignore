@@ -16,3 +16,7 @@ htmlcov/
 
 # Local settings
 .env
+
+# Only the chosen model is committed, so the demo works from a clean clone. `make train` rebuilds all.
+/models/*/
+!/models/logistic_regression/
