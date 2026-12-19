@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from scipy.io import savemat
 
 from api import main
+from pdm import benchmark
 from pdm.data.upload import read_upload
 
 
@@ -126,3 +127,17 @@ def test_upload_picks_the_recording_named_by_the_file():
 def test_bad_files(name, content, message):
     with pytest.raises(ValueError, match=message):
         read_upload(name, content)
+
+
+def test_api_answers_over_http(model_dir, monkeypatch):
+    """Start the real server process, as `make serve` and Docker do."""
+    monkeypatch.setenv("MODEL_DIR", str(model_dir))
+    monkeypatch.setattr(benchmark, "time_calls", lambda request: request() or {"called": True})
+    body = {"signal": make_signal("ball").tolist(), "fs": FS, "rpm": RPM}
+    assert benchmark.time_api(body) == {"called": True}
+
+
+def test_benchmark_stops_if_the_api_cannot_start(monkeypatch, tmp_path):
+    monkeypatch.setenv("MODEL_DIR", str(tmp_path / "missing"))
+    with pytest.raises(RuntimeError, match="did not start"):
+        benchmark.time_api({})

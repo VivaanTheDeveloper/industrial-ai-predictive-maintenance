@@ -65,6 +65,9 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "--strict-markers --strict-config"
 
+[tool.coverage.report]
+fail_under = 80
+
 [dependency-groups]
 dev = [
     "httpx==0.29.0",

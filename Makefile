@@ -1,8 +1,8 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
-.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate compare train alerts latency serve demo-data dashboard
+.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate compare train alerts latency serve demo-data dashboard docker-up docker-test
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate, compare, train, alerts, latency, serve, demo-data, dashboard
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate, compare, train, alerts, latency, serve, demo-data, dashboard, docker-up, docker-test
 
 setup:
 	uv sync --locked --all-extras
@@ -94,3 +94,11 @@ demo-data:
 # Start the dashboard at http://localhost:8501. Needs `make demo-data`, and `make serve` running.
 dashboard:
 	uv run --locked --all-extras python -m streamlit run dashboard/app.py
+
+# Build and start the API and dashboard in Docker, and wait until both are healthy.
+docker-up:
+	docker compose up --build --detach --wait
+
+# Check a running API and dashboard, in Docker or not.
+docker-test:
+	uv run --locked --all-extras python docker/smoke_test.py

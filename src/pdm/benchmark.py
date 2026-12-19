@@ -73,6 +73,8 @@ def time_api(body: dict) -> dict[str, float]:
     try:
         with requests.Session() as session:
             for _ in range(120):
+                if server.poll() is not None:
+                    raise RuntimeError("the API did not start")
                 try:
                     session.get(f"{url}/health", timeout=1).raise_for_status()
                     break

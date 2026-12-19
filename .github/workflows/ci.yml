@@ -19,3 +19,14 @@ jobs:
       - run: make setup
       - run: make lint
       - run: make test
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait --wait-timeout 120
+      - run: python3 docker/smoke_test.py
+      - run: docker compose images
+      - if: failure()
+        run: docker compose logs

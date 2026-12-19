@@ -1,0 +1,13 @@
+# Send only what the images need. CWRU data can then never end up in an image.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!api
+!dashboard
+!configs
+!results
+!models/logistic_regression
+!.streamlit
+**/__pycache__

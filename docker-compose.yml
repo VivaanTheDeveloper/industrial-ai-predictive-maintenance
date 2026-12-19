@@ -1,0 +1,23 @@
+# `docker compose up --build`, then open http://localhost:8501.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "127.0.0.1:8000:8000" # this computer only: the API has no login
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      # Made by `make demo-data`. Without it the dashboard still works with uploaded files.
+      - ./data/demo:/app/data/demo:ro
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
