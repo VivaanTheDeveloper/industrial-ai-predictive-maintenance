@@ -119,6 +119,7 @@ def model_info(request: Request) -> ModelInfoResponse:
         classes=diagnoser.classes,
         features=metadata["features"],
         training={key: metadata[key] for key in summary},
+        alerts=diagnoser.config.alerts.model_dump(exclude={"actions"}),
         metrics=metadata["test_metrics"],
     )
 

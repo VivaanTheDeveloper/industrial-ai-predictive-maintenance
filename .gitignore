@@ -13,6 +13,7 @@ htmlcov/
 /data/raw/
 /data/interim/
 /data/processed/
+/data/demo/
 
 # Local settings
 .env

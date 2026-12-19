@@ -1,8 +1,8 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
-.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate compare train alerts latency serve
+.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate compare train alerts latency serve demo-data dashboard
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate, compare, train, alerts, latency, serve
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate, compare, train, alerts, latency, serve, demo-data, dashboard
 
 setup:
 	uv sync --locked --all-extras
@@ -86,3 +86,11 @@ latency:
 # Start the API at http://127.0.0.1:8000 (interactive docs at /docs).
 serve:
 	uv run --locked --all-extras uvicorn api.main:app --host 127.0.0.1 --port 8000 --no-access-log
+
+# Cut short sample signals from the downloaded recordings into data/demo/. Never committed.
+demo-data:
+	uv run --locked --all-extras python -m pdm.demo
+
+# Start the dashboard at http://localhost:8501. Needs `make demo-data`, and `make serve` running.
+dashboard:
+	uv run --locked --all-extras python -m streamlit run dashboard/app.py

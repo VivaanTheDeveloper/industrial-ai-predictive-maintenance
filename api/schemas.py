@@ -86,4 +86,5 @@ class ModelInfoResponse(BaseModel):
     classes: list[str]
     features: list[str]
     training: dict[str, Any]
+    alerts: dict[str, Any]
     metrics: dict[str, dict[str, float]]

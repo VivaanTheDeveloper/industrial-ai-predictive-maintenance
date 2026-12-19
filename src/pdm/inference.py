@@ -12,7 +12,7 @@ from pdm.alerts import State, track
 from pdm.config import PROJECT_ROOT, Config, load_config
 from pdm.dsp.bearing_freqs import defect_frequencies
 from pdm.dsp.conditioning import condition
-from pdm.dsp.envelope import envelope_spectrum
+from pdm.dsp.envelope import envelope_over_background
 from pdm.dsp.spectrum import peak_in_band
 from pdm.evaluate import NORMAL
 from pdm.features.build import compute_features
@@ -185,17 +185,16 @@ class Diagnoser:
         """Look for an envelope peak at each defect frequency."""
         rate, settings = self.config.signal.fs_hz, self.config.envelope
         segment = min(conditioned.size, EVIDENCE_SEGMENT)
-        freqs, psd = envelope_spectrum(conditioned, rate, settings.band_hz, segment)
-        amplitude = np.sqrt(psd)
         found = defect_frequencies(rpm, self.config.bearing)
         centres = {"BPFI": found.bpfi, "BPFO": found.bpfo, "2xBSF": 2 * found.bsf}
         highest = 1.1 * settings.harmonics * max(centres.values())
-        background = np.median(amplitude[(freqs > 0) & (freqs <= highest)])
+        freqs, relative = envelope_over_background(
+            conditioned, rate, settings.band_hz, highest, segment
+        )
         result = []
         for defect, centre in centres.items():
             half_width = max(EVIDENCE_TOLERANCE * centre, freqs[1] - freqs[0])
-            peak_hz, height = peak_in_band(freqs, amplitude, centre, half_width)
-            strength = float(height / background)
+            peak_hz, strength = peak_in_band(freqs, relative, centre, half_width)
             clear = strength >= self.config.alerts.min_evidence
             result.append(Evidence(defect, centre, peak_hz, peak_hz / centre, strength, clear))
         return result

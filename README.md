@@ -6,7 +6,7 @@ Rotating Machinery*.
 
 **Status:** data is verified ([details](data/README.md)) and features are built
 ([details](docs/features.md)). Models are
-tuned and tested, and the API works. The dashboard is next; see [PROGRESS.md](PROGRESS.md).
+tuned and tested, and the API and dashboard work. Docker is next; see [PROGRESS.md](PROGRESS.md).
 
 **Scope:** Phase 1 diagnoses the bearing's *current* condition (normal, inner race, ball or outer
 race fault). It does not predict remaining useful life, and it does not detect imbalance or
@@ -45,6 +45,31 @@ whether the envelope spectrum supports the diagnosis. It needs drive-end acceler
 
 One window takes 7.0 ms to process (median; 95th percentile 8.0 ms), or 15.0 ms (16.2 ms) as a
 request to the API on the same laptop ([details](results/latency.json)).
+
+## Dashboard
+
+Start the API with `make serve`, then in a second terminal:
+
+```
+make demo-data
+make dashboard
+```
+
+It opens at http://localhost:8501 and gets every diagnosis from the API (`API_URL` sets another
+address).
+
+| Page | Shows |
+|---|---|
+| Machine status | State, likely fault, confidence, evidence and suggested action |
+| Signal explorer | Envelope spectrum with the defect frequencies marked, waveform and spectrum |
+| Live monitoring | A recording replayed window by window, with the state changing as it goes |
+| Model report | Test scores and confusion matrices, read from `results/` |
+| About | Scope and limits |
+
+`make demo-data` cuts short samples from the downloaded 3 HP recordings. They are CWRU data, so they
+are not part of this repository.
+
+<!-- TODO: screenshots or a short GIF of the dashboard -->
 
 ## Setup
 

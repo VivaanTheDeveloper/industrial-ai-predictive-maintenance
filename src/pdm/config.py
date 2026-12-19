@@ -31,6 +31,7 @@ class PathsConfig(_Section):
     raw: Path
     interim: Path
     processed: Path
+    demo: Path
     results: Path
     models: Path
 

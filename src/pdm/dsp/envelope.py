@@ -27,6 +27,23 @@ def envelope(signal: np.ndarray, fs: float, band_hz: tuple[float, float]) -> np.
     return np.abs(hilbert(bandpass(signal, fs, band_hz), axis=-1))
 
 
+def envelope_over_background(
+    signal: np.ndarray,
+    fs: float,
+    band_hz: tuple[float, float],
+    highest_hz: float,
+    segment_samples: int | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Envelope spectrum as multiples of its median level, up to ``highest_hz``.
+
+    The alert message and the dashboard plot both use this, so they show the same numbers.
+    """
+    freqs, psd = envelope_spectrum(signal, fs, band_hz, segment_samples)
+    wanted = (freqs > 0) & (freqs <= highest_hz)
+    amplitude = np.sqrt(psd[wanted])
+    return freqs[wanted], amplitude / np.median(amplitude)
+
+
 def envelope_spectrum(
     signal: np.ndarray,
     fs: float,

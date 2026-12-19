@@ -8,6 +8,7 @@ paths:
   raw: data/raw
   interim: data/interim
   processed: data/processed
+  demo: data/demo
   results: results
   models: models
 
