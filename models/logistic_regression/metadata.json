@@ -98,9 +98,13 @@
     259,
     260
   ],
+  "train_rpm": [
+    1746,
+    1797
+  ],
   "train_windows": 2406,
   "manifest_sha256": "4caff0559146e7cae1299708edeb75efa02fee77d6f92b4a6e8b9051963f150b",
-  "git_commit": "695a8f5b40e1aae6cc590dc852e6fcc4afad1092",
+  "git_commit": "3481184ba38cda5d0bbaf78f2332df78e6f4492f-dirty",
   "config": {
     "seed": 42,
     "signal": {

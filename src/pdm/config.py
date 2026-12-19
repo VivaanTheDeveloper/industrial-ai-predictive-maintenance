@@ -14,6 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "default.yaml"
 
 PositiveFloat = Annotated[float, Field(gt=0)]
+Probability = Annotated[float, Field(gt=0, lt=1)]
 OverlapFraction = Annotated[float, Field(ge=0, lt=1)]
 
 
@@ -119,6 +120,27 @@ class SplitsConfig(_Section):
         return tuple(load for load in self.loads_hp if load != self.test_load_hp)
 
 
+class AlertsConfig(_Section):
+    """When to warn, when to clear the warning, and what to suggest."""
+
+    clear_below: Probability
+    watch_at: Probability
+    alarm_at: Probability
+    alarm_windows: Annotated[int, Field(ge=1)]
+    history_windows: Annotated[int, Field(ge=1)]
+    clear_windows: Annotated[int, Field(ge=1)]
+    min_evidence: PositiveFloat
+    actions: dict[str, str]
+
+    @model_validator(mode="after")
+    def _levels_are_ordered(self) -> Self:
+        if not self.clear_below < self.watch_at <= self.alarm_at:
+            raise ValueError("need clear_below < watch_at <= alarm_at")
+        if self.alarm_windows > self.history_windows:
+            raise ValueError("alarm_windows cannot exceed history_windows")
+        return self
+
+
 class Config(_Section):
     """Full project configuration."""
 
@@ -131,6 +153,7 @@ class Config(_Section):
     bearing: BearingConfig
     dataset: DatasetConfig
     splits: SplitsConfig
+    alerts: AlertsConfig
     # Passed straight to each library, which checks its own settings.
     models: dict[str, dict[str, Any]]
 

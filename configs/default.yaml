@@ -47,6 +47,23 @@ splits:
   loads_hp: [0, 1, 2, 3]
   test_load_hp: 3
 
+# Set on 0, 1 and 2 HP only. With the model tested on recordings it had not seen, the highest fault
+# probability on a Normal window was 0.12 and the lowest on a fault window was 0.50.
+alerts:
+  clear_below: 0.2
+  watch_at: 0.5
+  alarm_at: 0.8
+  alarm_windows: 3              # alarm when 3 of the last 5 windows reach alarm_at (about 1 s)
+  history_windows: 5
+  clear_windows: 5              # quiet windows in a row before the state returns to normal
+  # Envelope peak over background. On 0-2 HP the wrong defect reached 13; real race faults 19 or more
+  # in 1 s of signal. Ball faults and 0.014 in outer-race faults do not show a clear peak.
+  min_evidence: 15
+  actions:
+    inner_race: Plan a bearing replacement. Check the fit on the shaft and the lubrication.
+    ball: Plan a bearing replacement. Check the lubricant for metal particles.
+    outer_race: Plan a bearing replacement. Check the housing fit, alignment and load.
+
 # Untuned starting points. Tuning happens in M7, on the training loads only.
 models:
   logistic_regression:

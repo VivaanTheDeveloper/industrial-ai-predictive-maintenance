@@ -85,6 +85,7 @@ def save(
 
     manifest = (PROJECT_ROOT / config.paths.manifest).read_bytes().replace(b"\r\n", b"\n")
     recordings = sorted(table.iloc[split.train]["recording_id"].unique().tolist())
+    train_rpm = table.iloc[split.train]["rpm"]
     description = {
         "model_id": model_id,
         "setting": setting,
@@ -93,11 +94,12 @@ def save(
         "features": features,
         "train_loads_hp": list(config.splits.train_loads_hp),
         "train_recordings": recordings,
+        "train_rpm": [int(train_rpm.min()), int(train_rpm.max())],
         "train_windows": len(split.train),
         "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
         "git_commit": git_commit(),
         "config": with_window(config, setting["window"]).model_dump(
-            mode="json", exclude={"models", "paths"}
+            mode="json", exclude={"models", "paths", "alerts"}
         ),
         "test_metrics": final_metrics(TITLES[model_id], results),
     }

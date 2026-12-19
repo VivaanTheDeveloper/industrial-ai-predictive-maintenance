@@ -1,8 +1,8 @@
 # One command per stage. Recipes are plain `uv run` calls so they work in cmd, PowerShell and bash.
-.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate compare train
+.PHONY: help setup lint format test data manifest dsp-figure eda features shortcuts cv cv-cnn tune freeze rehearse evaluate compare train alerts latency serve
 
 help:
-	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate, compare, train
+	@echo Targets: setup, lint, format, test, data, manifest, dsp-figure, eda, features, shortcuts, cv, cv-cnn, tune, freeze, rehearse, evaluate, compare, train, alerts, latency, serve
 
 setup:
 	uv sync --locked --all-extras
@@ -73,3 +73,16 @@ compare:
 # Train the frozen models on 0-2 HP and save them in models/. Run after `make evaluate`.
 train:
 	uv run --locked --all-extras python -m pdm.models.train
+
+# Measure alert delay and false alarms: first where settings were chosen, then on 3 HP.
+alerts:
+	uv run --locked --all-extras python -m pdm.alert_study
+	uv run --locked --all-extras python -m pdm.alert_study --test
+
+# Time one window in-process and through the API. Writes results/latency.json.
+latency:
+	uv run --locked --all-extras python -m pdm.benchmark
+
+# Start the API at http://127.0.0.1:8000 (interactive docs at /docs).
+serve:
+	uv run --locked --all-extras uvicorn api.main:app --host 127.0.0.1 --port 8000
