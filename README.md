@@ -6,7 +6,7 @@ Rotating Machinery*.
 
 **Status:** data is verified ([details](data/README.md)) and features are built
 ([details](docs/features.md)). Models are
-tuned and tested, and the API and dashboard work. the API and dashboard also run in Docker; see [PROGRESS.md](PROGRESS.md).
+tuned and tested, and the API and dashboard run, in Docker too. For status, see [PROGRESS.md](PROGRESS.md).
 
 **Scope:** Phase 1 diagnoses the bearing's *current* condition (normal, inner race, ball or outer
 race fault). It does not predict remaining useful life, and it does not detect imbalance or
