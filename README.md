@@ -6,7 +6,7 @@ Rotating Machinery*.
 
 **Status:** data is verified ([details](data/README.md)) and features are built
 ([details](docs/features.md)). Models are
-tuned and tested, and the API and dashboard work. the Docker files are written but not yet run; see [PROGRESS.md](PROGRESS.md).
+tuned and tested, and the API and dashboard work. the API and dashboard also run in Docker; see [PROGRESS.md](PROGRESS.md).
 
 **Scope:** Phase 1 diagnoses the bearing's *current* condition (normal, inner race, ball or outer
 race fault). It does not predict remaining useful life, and it does not detect imbalance or
@@ -82,6 +82,14 @@ straight away. For the sample signals, run `make data` and `make demo-data` firs
 from `data/demo`. They are never copied into an image.
 
 `make docker-test` checks that both services answer.
+
+| Image | Download size | Size on disk |
+|---|---|---|
+| API | 179 MB | 794 MB |
+| Dashboard | 266 MB | 1.2 GB |
+
+Sizes are from `docker images` on Docker 29.10.2. Most of the space is SciPy, pandas and, for the
+dashboard, PyArrow. PyTorch and XGBoost are left out because serving does not use them.
 
 ## Setup
 
