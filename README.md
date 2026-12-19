@@ -6,7 +6,7 @@ Rotating Machinery*.
 
 **Status:** data is verified ([details](data/README.md)) and features are built
 ([details](docs/features.md)). Models are
-tuned and tested, and the API and dashboard work. Docker is next; see [PROGRESS.md](PROGRESS.md).
+tuned and tested, and the API and dashboard work. the Docker files are written but not yet run; see [PROGRESS.md](PROGRESS.md).
 
 **Scope:** Phase 1 diagnoses the bearing's *current* condition (normal, inner race, ball or outer
 race fault). It does not predict remaining useful life, and it does not detect imbalance or
@@ -70,6 +70,18 @@ address).
 are not part of this repository.
 
 <!-- TODO: screenshots or a short GIF of the dashboard -->
+
+## Docker
+
+```
+docker compose up --build
+```
+
+Then open http://localhost:8501. The trained model is in this repository, so you can upload a file
+straight away. For the sample signals, run `make data` and `make demo-data` first; Docker reads them
+from `data/demo`. They are never copied into an image.
+
+`make docker-test` checks that both services answer.
 
 ## Setup
 
