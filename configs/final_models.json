@@ -1,0 +1,48 @@
+{
+  "final_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "window": 4096,
+      "features": "level_free",
+      "params": {
+        "C": 0.3,
+        "max_iter": 5000
+      }
+    },
+    "random_forest": {
+      "window": 2048,
+      "features": "relative",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 10,
+        "max_features": "sqrt",
+        "max_depth": null
+      }
+    },
+    "xgboost": {
+      "window": 4096,
+      "features": "relative",
+      "params": {
+        "n_estimators": 600,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.3,
+        "reg_lambda": 10,
+        "min_child_weight": 5
+      }
+    },
+    "cnn": {
+      "window": 2048,
+      "features": "raw",
+      "params": {
+        "max_epochs": 60,
+        "patience": 8,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "dropout": 0.3
+      }
+    }
+  }
+}

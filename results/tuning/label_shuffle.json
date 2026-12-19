@@ -1,0 +1,7 @@
+{
+  "model": "logistic_regression",
+  "shuffles": 20,
+  "shuffled_macro_f1_mean": 0.2152,
+  "shuffled_macro_f1_max": 0.2972,
+  "real_macro_f1": 0.9916
+}
