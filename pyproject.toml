@@ -1,6 +1,6 @@
 [project]
 name = "pdm"
-version = "0.1.0"
+version = "1.0.0"
 description = "Vibration-based bearing fault diagnosis: DSP features, ML models, API and dashboard."
 readme = "README.md"
 requires-python = "==3.11.*"
