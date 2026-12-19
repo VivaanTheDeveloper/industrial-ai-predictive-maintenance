@@ -1,7 +1,8 @@
 # Choosing the final model
 
 **Choice: logistic regression on 4096-sample windows, using features that ignore loudness.** It was
-made on 0, 1 and 2 HP only, and committed before the 3 HP test was run.
+made on 0, 1 and 2 HP only, and committed before the 3 HP test was run. Test results are in
+[final_results.md](final_results.md).
 
 Numbers below come from [finalists.md](../results/tuning/finalists.md) and
 [label_shuffle.json](../results/tuning/label_shuffle.json).
