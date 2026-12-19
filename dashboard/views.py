@@ -2,8 +2,9 @@
 
 import json
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -57,7 +58,7 @@ def load_sample(path: Path) -> Signal:
 @st.cache_data(ttl=600, max_entries=20, show_spinner="Asking the API")
 def diagnose(samples: np.ndarray, fs: int, rpm: float) -> tuple[dict, datetime]:
     """Diagnosis from the API, and when it was made. Errors are not cached."""
-    return client.predict(samples, fs, rpm), datetime.now()
+    return client.predict(samples, fs, rpm), datetime.now(UTC)
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -121,6 +122,12 @@ def banner(state: str, message: str) -> None:
     show(f"## {icon} {word}\n{message}")
 
 
+def clock(when: datetime) -> str:
+    """Time of day where the viewer is. The server may run on UTC, as it does in Docker."""
+    zone = st.context.timezone
+    return f"{when.astimezone(ZoneInfo(zone) if zone else None):%H:%M:%S}"
+
+
 def pretty(label: str) -> str:
     """``inner_race`` becomes ``Inner race``."""
     return label.replace("_", " ").capitalize()
@@ -143,7 +150,7 @@ def status() -> None:
     columns[0].metric("Condition", "Healthy" if healthy else pretty(alert["fault_type"]))
     columns[1].metric("Model confidence", f"{confidence:.0%}")
     columns[2].metric("Signal length", f"{signal.samples.size / signal.fs:.1f} s")
-    columns[3].metric("Last updated", f"{when:%H:%M:%S}")
+    columns[3].metric("Last updated", clock(when))
 
     if not healthy:
         left, right = st.columns(2)

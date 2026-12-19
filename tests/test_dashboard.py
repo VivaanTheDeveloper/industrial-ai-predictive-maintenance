@@ -1,4 +1,6 @@
 import io
+from datetime import UTC, datetime
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -160,3 +162,9 @@ def test_demo_samples_are_joined(monkeypatch):
     assert sample["rpm"] == 1721
     # The app strips a two-character prefix that only sets the order.
     assert all(name[0].isdigit() and name[1] == " " for name in SAMPLES)
+
+
+def test_time_is_shown_in_the_viewers_zone(monkeypatch):
+    """Docker runs on UTC, so the server's own clock would be hours out."""
+    monkeypatch.setattr(st, "context", SimpleNamespace(timezone="Asia/Kolkata"))
+    assert views.clock(datetime(2026, 1, 1, 6, 0, tzinfo=UTC)) == "11:30:00"
