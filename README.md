@@ -1,5 +1,7 @@
 # Industrial AI: Predictive Maintenance
 
+[![CI](https://github.com/VivaanTheDeveloper/industrial-ai-predictive-maintenance/actions/workflows/ci.yml/badge.svg)](https://github.com/VivaanTheDeveloper/industrial-ai-predictive-maintenance/actions/workflows/ci.yml)
+
 This project diagnoses bearing faults from vibration. It takes a signal from an accelerometer on a
 motor, says whether the bearing is healthy or has an inner-race, ball or outer-race fault, and
 raises a maintenance alert with the physical evidence behind it. It covers the whole path: verified
@@ -102,6 +104,11 @@ Training and serving use the same feature code, so they cannot drift apart.
   ([file](results/tuning/label_shuffle.json)).
 
 ## Quickstart
+
+```
+git clone https://github.com/VivaanTheDeveloper/industrial-ai-predictive-maintenance.git
+cd industrial-ai-predictive-maintenance
+```
 
 ### With Docker
 

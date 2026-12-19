@@ -41,7 +41,7 @@ The choices that shaped this project, with the reason for each.
 ## Alerts, API and dashboard
 
 - **Only the logistic regression file is committed** (about 3 KB), so the demo can run from a clean clone.
-- **Alert settings were fixed on 0, 1 and 2 HP** and committed (`c65f130`) before they were run on 3 HP. Trade-off and limits are in [alerts.md](alerts.md).
+- **Alert settings were fixed on 0, 1 and 2 HP** and committed (`885b018`) before they were run on 3 HP. Trade-off and limits are in [alerts.md](alerts.md).
 - **A saved model carries its own signal settings,** so editing the config cannot change what it receives. Alert settings stay in the config.
 - **Flat stretches are refused.** Without this check a dead sensor was reported as a healthy machine.
 - **Alarms state whether the envelope spectrum agrees** with the model, because ball faults and 0.014" outer-race faults show no clear peak.

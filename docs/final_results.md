@@ -1,6 +1,6 @@
 # Final test on 3 HP
 
-Run once, on 2026-12-19, with settings frozen beforehand in commit `516d5fc`. Nothing was changed
+Run once, on 2026-12-19, with settings frozen beforehand in commit `7139adf`. Nothing was changed
 afterwards in response to these scores. Tables are in [results/final](../results/final) and
 [comparison.md](../results/comparison.md); saved models repeat these predictions exactly
 (`make train` checks this).
