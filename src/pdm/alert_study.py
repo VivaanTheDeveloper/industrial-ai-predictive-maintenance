@@ -18,9 +18,11 @@ import pandas as pd
 
 from pdm.alerts import State, track
 from pdm.config import PROJECT_ROOT, AlertsConfig, Config, load_config
+from pdm.data.manifest import load_conditioned, read_manifest
 from pdm.evaluate import NORMAL
 from pdm.features.build import compute_features
 from pdm.features.sets import add_relative_features, feature_set
+from pdm.inference import DEFECT_OF, Diagnoser, default_model_dir
 from pdm.models.classical import build_model
 from pdm.models.freeze import FINAL_MODELS
 from pdm.models.tune import load_data, with_window
@@ -113,8 +115,8 @@ def measure(all_runs: list[dict], alerts: AlertsConfig, window_s: float) -> dict
         "delay_worst_s": max(delays, default=float("nan")),
         "missed_runs": missed,
         "runs": len(all_runs),
-        "healthy_recordings_with_alarm": false_alarms,
-        "healthy_recordings": len(healthy),
+        "healthy_runs_with_alarm": false_alarms,
+        "healthy_runs": len(healthy),
         **{f"alarms_per_{size}x_knock": float(np.mean(a)) for size, a in knock_alarms.items()},
     }
 
@@ -151,6 +153,32 @@ def study(test: bool) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def evidence_table(config: Config) -> pd.DataFrame:
+    """How clearly the envelope spectrum shows each fault in 1 s of signal, on 0, 1 and 2 HP.
+
+    ``own`` is the peak at the fault's own defect frequency; ``other`` is the strongest peak at the
+    frequency of a different defect. A useful limit lies between them.
+    """
+    diagnoser = Diagnoser(default_model_dir(), config)
+    manifest = read_manifest(PROJECT_ROOT / config.paths.manifest)
+    manifest = manifest[manifest["load_hp"].isin(config.splits.train_loads_hp)]
+    second = config.signal.fs_hz
+    rows = []
+    for _, row in manifest.iterrows():
+        signal = load_conditioned(row, PROJECT_ROOT / config.paths.raw, config.signal)
+        found = {e.defect: e.strength for e in diagnoser.find_evidence(signal[:second], row["rpm"])}
+        own = found.pop(DEFECT_OF.get(row["label"]), float("nan"))
+        keys = {"label": row["label"], "fault_size_in": row["fault_size_in"]}
+        rows.append(keys | {"own": own, "other": max(found.values())})
+    groups = pd.DataFrame(rows).groupby(["label", "fault_size_in"])
+    return groups.agg(
+        recordings=("other", "size"),
+        own_min=("own", "min"),
+        own_max=("own", "max"),
+        other_max=("other", "max"),
+    ).reset_index()
+
+
 def main() -> None:
     """Run the study and save its table."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -159,6 +187,8 @@ def main() -> None:
     name = "persistence_3hp" if test else "persistence_0_to_2hp"
     results = PROJECT_ROOT / load_config().paths.results / "alerts"
     print(save_table(study(test), results / name))
+    if not test:
+        print(save_table(evidence_table(load_config()), results / "evidence_0_to_2hp"))
 
 
 if __name__ == "__main__":

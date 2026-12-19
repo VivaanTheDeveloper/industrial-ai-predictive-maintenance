@@ -1,0 +1,24 @@
+{
+  "model_version": "logistic_regression@c65f130",
+  "window_samples": 4096,
+  "window_seconds": 0.341,
+  "repeats": 500,
+  "features_and_model": {
+    "p50_ms": 7.0,
+    "p95_ms": 8.02
+  },
+  "full_diagnosis": {
+    "p50_ms": 9.16,
+    "p95_ms": 10.91
+  },
+  "through_api": {
+    "p50_ms": 15.03,
+    "p95_ms": 16.18
+  },
+  "hardware": {
+    "processor": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cores": 12,
+    "system": "Windows 10.0.26300",
+    "python": "3.11.18"
+  }
+}

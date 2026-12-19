@@ -85,4 +85,4 @@ latency:
 
 # Start the API at http://127.0.0.1:8000 (interactive docs at /docs).
 serve:
-	uv run --locked --all-extras uvicorn api.main:app --host 127.0.0.1 --port 8000
+	uv run --locked --all-extras uvicorn api.main:app --host 127.0.0.1 --port 8000 --no-access-log

@@ -6,7 +6,7 @@ Rotating Machinery*.
 
 **Status:** data is verified ([details](data/README.md)) and features are built
 ([details](docs/features.md)). Models are
-tuned and tested. The API and dashboard are next; see [PROGRESS.md](PROGRESS.md).
+tuned and tested, and the API works. The dashboard is next; see [PROGRESS.md](PROGRESS.md).
 
 **Scope:** Phase 1 diagnoses the bearing's *current* condition (normal, inner race, ball or outer
 race fault). It does not predict remaining useful life, and it does not detect imbalance or
@@ -27,6 +27,24 @@ Trained on motor loads 0, 1 and 2 HP, tested once on 3 HP ([all metrics](results
 The chosen model raised no false alarms and missed no faults on the new load, but that test has only
 14 recordings, one of them Normal. Naming a fault of a size it has not seen is still unreliable. The
 model was [chosen](docs/model_choice.md) before the 3 HP test.
+
+## API
+
+`make serve` starts the API at http://127.0.0.1:8000, with interactive documentation at `/docs`.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Service status and model version |
+| `GET /model/info` | Classes, features, training summary and test scores |
+| `POST /predict` | Diagnose a signal sent as JSON: `signal` (g), `fs` (Hz), `rpm` |
+| `POST /predict/file` | The same for a `.mat` or one-column `.csv` file |
+
+The answer holds class probabilities for every 0.34 s window, the [alert state](docs/alerts.md), and
+whether the envelope spectrum supports the diagnosis. It needs drive-end acceleration sampled at
+12 kHz or faster, and at least one window.
+
+One window takes 7.0 ms to process (median; 95th percentile 8.0 ms), or 15.0 ms (16.2 ms) as a
+request to the API on the same laptop ([details](results/latency.json)).
 
 ## Setup
 

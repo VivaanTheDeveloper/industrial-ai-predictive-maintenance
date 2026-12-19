@@ -104,7 +104,7 @@ def test_study_measures_delay_and_false_alarms():
     }
     three = measure([run], alerts, 0.5)
     assert three["delay_median_s"] == alerts.alarm_windows * 0.5
-    assert three["healthy_recordings_with_alarm"] == 0
+    assert three["healthy_runs_with_alarm"] == 0
     assert three["alarms_per_30x_knock"] == 0
     one = measure([run], alerts.model_copy(update={"alarm_windows": 1}), 0.5)
     assert one["alarms_per_30x_knock"] == 1

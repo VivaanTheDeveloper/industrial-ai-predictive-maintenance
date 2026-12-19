@@ -108,7 +108,7 @@ def main() -> None:
         "hardware": {
             "processor": processor(),
             "logical_cores": os.cpu_count(),
-            "system": f"{platform.system()} {platform.release()}",
+            "system": f"{platform.system()} {platform.version()}",
             "python": platform.python_version(),
         },
     }

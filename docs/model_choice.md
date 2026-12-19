@@ -44,7 +44,8 @@ gives the same result on every run, and it has few parameters.
 
 No feature-table model names a 0.014" outer-race fault correctly when that size is missing from
 training ([recall by size](../results/tuning/finalists_new_size_recall.md)). The faults are still
-detected; the type is wrong.
+detected; the type is wrong. A likely reason is that these recordings show no clear peak at the
+outer-race frequency ([alerts.md](alerts.md)).
 
 ## Sanity check
 
