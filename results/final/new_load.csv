@@ -1,0 +1,6 @@
+model,macro_f1_mean,false_alarm_rate,missed_fault_rate,recall_ball,recall_inner_race,recall_normal,recall_outer_race,recording_accuracy,recordings,windows,seed_min,seed_max
+B1 Most frequent class,0.1665,1.0,0.0,0.0,0.0,0.0,1.0,0.5,14,827,0.1665,0.1665
+B1 Logistic regression,0.9818,0.0,0.0,1.0,0.9432,1.0,0.9901,1.0,14,407,0.9818,0.9818
+M1 Random forest,0.9804,0.0,0.0,1.0,1.0,1.0,0.9516,1.0,14,827,0.9804,0.9829
+M2 XGBoost,0.9717,0.0,0.0,1.0,0.9886,1.0,0.936,1.0,14,407,0.962,0.9725
+M3 1D CNN,0.9986,0.0,0.0,1.0,0.9944,1.0,1.0,1.0,14,827,0.9972,0.999
