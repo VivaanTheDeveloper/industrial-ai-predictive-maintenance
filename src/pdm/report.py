@@ -1,5 +1,6 @@
 """Write result tables and figures."""
 
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -23,7 +24,10 @@ def to_markdown(table: pd.DataFrame) -> str:
     def text(value: object) -> str:
         if pd.isna(value):
             return "-"
-        return f"{value:.3f}" if isinstance(value, float) else str(value)
+        if isinstance(value, float):
+            # Round the printed number, not its binary form, so 0.4815 from a CSV gives 0.482.
+            return str(Decimal(repr(float(value))).quantize(Decimal("0.001"), ROUND_HALF_UP))
+        return str(value)
 
     lines = ["| " + " | ".join(table.columns) + " |", "|" + "---|" * len(table.columns)]
     lines += ["| " + " | ".join(map(text, row)) + " |" for row in table.itertuples(index=False)]

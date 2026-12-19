@@ -84,6 +84,7 @@ def save(
         raise RuntimeError(f"{model_id}: saved model does not repeat its test predictions")
 
     manifest = (PROJECT_ROOT / config.paths.manifest).read_bytes().replace(b"\r\n", b"\n")
+    recordings = sorted(table.iloc[split.train]["recording_id"].unique().tolist())
     description = {
         "model_id": model_id,
         "setting": setting,
@@ -91,7 +92,7 @@ def save(
         "classes": [str(label) for label in model.classes_],
         "features": features,
         "train_loads_hp": list(config.splits.train_loads_hp),
-        "train_recordings": sorted(int(r) for r in table.iloc[split.train]["recording_id"].unique()),
+        "train_recordings": recordings,
         "train_windows": len(split.train),
         "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
         "git_commit": git_commit(),
