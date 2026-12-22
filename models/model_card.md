@@ -1,6 +1,6 @@
 # Model card: bearing fault classifier
 
-The served model, `logistic_regression@885b018`. Its full record, including settings, features and
+The served model, `logistic_regression@45080e1`. Its full record, including settings, features and
 training recordings, is in [metadata.json](logistic_regression/metadata.json).
 
 | | |

@@ -104,7 +104,7 @@
   ],
   "train_windows": 2406,
   "manifest_sha256": "4caff0559146e7cae1299708edeb75efa02fee77d6f92b4a6e8b9051963f150b",
-  "git_commit": "885b018269cc55a9258e29f1b762b2f1ca193659",
+  "git_commit": "45080e12927bf0dcc48ac786309f2318e2dacd15",
   "config": {
     "seed": 42,
     "signal": {

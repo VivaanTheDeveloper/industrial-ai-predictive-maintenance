@@ -1,5 +1,5 @@
 {
-  "model_version": "logistic_regression@885b018",
+  "model_version": "logistic_regression@45080e1",
   "window_samples": 4096,
   "window_seconds": 0.341,
   "repeats": 500,
